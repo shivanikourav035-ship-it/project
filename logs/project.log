@@ -1,0 +1,160 @@
+[2026-03-30 15:29:04] INFO -  Laptop Price Prediction package initialized
+[2026-03-30 15:32:20] INFO -  Laptop Price Prediction package initialized
+[2026-03-30 15:33:56] INFO -  Laptop Price Prediction package initialized
+[2026-03-30 15:34:04] INFO -  Laptop Price Prediction package initialized
+[2026-03-30 15:36:09] INFO -  Laptop Price Prediction package initialized
+[2026-03-30 15:37:15] INFO -  Laptop Price Prediction package initialized
+[2026-03-30 15:43:29] INFO -  Laptop Price Prediction package initialized
+[2026-03-30 15:48:45] INFO -  Laptop Price Prediction package initialized
+[2026-03-30 15:48:55] INFO - ======== Pipeline started ========
+[2026-03-30 15:48:55] INFO - Step 1: Data ingestion
+[2026-03-30 15:48:55] WARNING - MySQL read failed: No module named 'pymysql'. Falling back to CSV.
+[2026-03-30 15:48:55] ERROR - Pipeline failed
+Traceback (most recent call last):
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\src\components\data_ingestion.py", line 26, in ingest_data
+    engine = create_engine(conn_str)
+  File "<string>", line 2, in create_engine
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\venv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\venv\Lib\site-packages\sqlalchemy\engine\create.py", line 617, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\venv\Lib\site-packages\sqlalchemy\dialects\mysql\pymysql.py", line 89, in import_dbapi
+    return __import__("pymysql")
+ModuleNotFoundError: No module named 'pymysql'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\src\components\data_ingestion.py", line 32, in ingest_data
+    df = pd.read_csv('/mnt/data/laptop_data.csv')
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\venv\Lib\site-packages\pandas\io\parsers\readers.py", line 873, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\venv\Lib\site-packages\pandas\io\parsers\readers.py", line 300, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\venv\Lib\site-packages\pandas\io\parsers\readers.py", line 1645, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\venv\Lib\site-packages\pandas\io\parsers\readers.py", line 1904, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\venv\Lib\site-packages\pandas\io\common.py", line 926, in get_handle
+    handle = open(
+        handle,
+    ...<3 lines>...
+        newline="",
+    )
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/laptop_data.csv'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\src\pipeline\training_pipeline.py", line 43, in run_pipeline
+    ingestion_artifact: DataIngestionArtifact = ingest_data()
+                                                ~~~~~~~~~~~^^
+  File "C:\Users\Shivani Kourav\Desktop\ds_project\src\components\data_ingestion.py", line 39, in ingest_data
+    raise PricePredictorException(f"Data ingestion failed: {e}")
+src.exception.PricePredictorException: Data ingestion failed: [Errno 2] No such file or directory: '/mnt/data/laptop_data.csv'
+[2026-03-30 15:51:48] INFO -  Laptop Price Prediction package initialized
+[2026-03-30 15:51:50] INFO - ======== Pipeline started ========
+[2026-03-30 15:51:50] INFO - Step 1: Data ingestion
+[2026-03-30 15:51:50] INFO - Attempting to read from MySQL
+[2026-03-30 15:51:51] INFO - Read data from MySQL successfully
+[2026-03-30 15:51:51] INFO - Raw data saved at: artifacts\raw\laptop_raw.csv
+[2026-03-30 15:51:51] INFO - Step 2: Data validation (basic checks)
+[2026-03-30 15:51:51] INFO - Missing value ratios (top 10):
+{'Secondary_Storage': 0.8116, 'SKU': 0.0, 'Model': 0.0, 'Brand': 0.0, 'CPU': 0.0, 'RAM': 0.0, 'Primary_Storage': 0.0, 'GPU': 0.0, 'Screen_Size': 0.0, 'Resolution': 0.0}
+[2026-03-30 15:51:51] WARNING - Columns with > 30% missing: {'Secondary_Storage': 0.8116}
+[2026-03-30 15:51:51] INFO - Dropped high-NA columns and continuing: ['Secondary_Storage']
+[2026-03-30 15:51:51] INFO - Data validation passed (validate() ok).
+[2026-03-30 15:51:51] INFO - Saved possibly-updated raw dataframe to artifacts\raw\laptop_raw.csv
+[2026-03-30 15:51:51] INFO - Step 3: Data transformation
+[2026-03-30 15:51:51] INFO - Dropped identifier column: SKU
+[2026-03-30 15:51:51] INFO - Dropped identifier column: Model
+[2026-03-30 15:51:51] INFO - Numeric cols: ['Screen_Size', 'Weight_kg', 'Battery_Hours']
+[2026-03-30 15:51:51] INFO - Categorical cols: ['Brand', 'CPU', 'RAM', 'Primary_Storage', 'GPU', 'Resolution', 'OS', 'Type', 'Touchscreen']
+[2026-03-30 15:51:51] INFO - Fitting preprocessor on training features...
+[2026-03-30 15:51:51] INFO - Saved preprocessor to: artifacts\transformed\preprocessor.joblib
+[2026-03-30 15:51:51] INFO - Saved artifacts/transformed/train.csv and test.csv
+[2026-03-30 15:51:51] INFO - Saved artifacts/transformed/feature_list.json
+[2026-03-30 15:51:51] INFO - Transformer saved at: artifacts\transformed\preprocessor.joblib
+[2026-03-30 15:51:51] INFO - Step 4: Model training
+[2026-03-30 15:51:51] INFO - Loading transformed train/test CSVs
+[2026-03-30 15:51:51] INFO - Loading preprocessor from: artifacts\transformed\preprocessor.joblib
+[2026-03-30 15:51:51] INFO - Transforming features using preprocessor
+[2026-03-30 15:51:51] INFO - Training LinearRegression (baseline)
+[2026-03-30 15:51:51] INFO - LinearRegression evaluation -> RMSE: 8243.5040, MAE: 5749.0160, R2: 0.9650
+[2026-03-30 15:51:51] INFO - Training RandomForestRegressor
+[2026-03-30 15:51:51] INFO - RandomForest evaluation -> RMSE: 9166.6615, MAE: 6746.8086, R2: 0.9568
+[2026-03-30 15:51:51] INFO - Selected best model: LinearRegression with RMSE = 8243.5040
+[2026-03-30 15:51:51] INFO - Saved best model to: artifacts\model\best_model.joblib
+[2026-03-30 15:51:51] INFO - ModelTrainerArtifact created -> train_score: 0.9656, test_score: 0.9650
+[2026-03-30 15:51:51] INFO - Model saved at: artifacts\model\best_model.joblib
+[2026-03-30 15:51:51] INFO - Train score (R2): 0.9656  Test score (R2): 0.9650
+[2026-03-30 15:51:51] INFO - Step 5: Model evaluation
+[2026-03-30 15:51:51] INFO - Starting model evaluation...
+[2026-03-30 15:51:51] INFO - Loaded model from artifacts\model\best_model.joblib and preprocessor from artifacts\transformed\preprocessor.joblib
+[2026-03-30 15:51:52] INFO - Model Evaluation Completed \u2192 RMSE: 8243.5040, MAE: 5749.0160, R2: 0.9650
+[2026-03-30 15:51:52] INFO - Metrics saved to artifacts\model\model_metrics.json
+[2026-03-30 15:51:52] INFO - Evaluation metrics: {'RMSE': 8243.503973813784, 'MAE': 5749.0160413520925, 'R2': 0.9650240530089602}
+[2026-03-30 15:51:52] INFO - Step 6: Model pushing
+[2026-03-30 15:51:52] INFO - Pushed model version to: prediction\models\models\best_model_20260330_155152.joblib
+[2026-03-30 15:51:52] INFO - Copied new model to active path: prediction\models\models\current_model.joblib
+[2026-03-30 15:51:52] INFO - Model push info: {'versioned_path': 'prediction\\models\\models\\best_model_20260330_155152.joblib', 'active_path': 'prediction\\models\\models\\current_model.joblib'}
+[2026-03-30 15:51:52] INFO - Pipeline summary written to: artifacts\pipeline_summary.json
+[2026-03-30 15:51:52] INFO - ======== Pipeline finished successfully ========
+[2026-03-30 15:52:10] INFO -  Laptop Price Prediction package initialized
+[2026-03-30 15:52:12] INFO - ======== Pipeline started ========
+[2026-03-30 15:52:12] INFO - Step 1: Data ingestion
+[2026-03-30 15:52:12] INFO - Attempting to read from MySQL
+[2026-03-30 15:52:12] INFO - Read data from MySQL successfully
+[2026-03-30 15:52:12] INFO - Raw data saved at: artifacts\raw\laptop_raw.csv
+[2026-03-30 15:52:12] INFO - Step 2: Data validation (basic checks)
+[2026-03-30 15:52:12] INFO - Missing value ratios (top 10):
+{'Secondary_Storage': 0.8116, 'SKU': 0.0, 'Model': 0.0, 'Brand': 0.0, 'CPU': 0.0, 'RAM': 0.0, 'Primary_Storage': 0.0, 'GPU': 0.0, 'Screen_Size': 0.0, 'Resolution': 0.0}
+[2026-03-30 15:52:12] WARNING - Columns with > 30% missing: {'Secondary_Storage': 0.8116}
+[2026-03-30 15:52:12] INFO - Dropped high-NA columns and continuing: ['Secondary_Storage']
+[2026-03-30 15:52:12] INFO - Data validation passed (validate() ok).
+[2026-03-30 15:52:12] INFO - Saved possibly-updated raw dataframe to artifacts\raw\laptop_raw.csv
+[2026-03-30 15:52:12] INFO - Step 3: Data transformation
+[2026-03-30 15:52:12] INFO - Dropped identifier column: SKU
+[2026-03-30 15:52:12] INFO - Dropped identifier column: Model
+[2026-03-30 15:52:12] INFO - Numeric cols: ['Screen_Size', 'Weight_kg', 'Battery_Hours']
+[2026-03-30 15:52:12] INFO - Categorical cols: ['Brand', 'CPU', 'RAM', 'Primary_Storage', 'GPU', 'Resolution', 'OS', 'Type', 'Touchscreen']
+[2026-03-30 15:52:12] INFO - Fitting preprocessor on training features...
+[2026-03-30 15:52:12] INFO - Saved preprocessor to: artifacts\transformed\preprocessor.joblib
+[2026-03-30 15:52:12] INFO - Saved artifacts/transformed/train.csv and test.csv
+[2026-03-30 15:52:12] INFO - Saved artifacts/transformed/feature_list.json
+[2026-03-30 15:52:12] INFO - Transformer saved at: artifacts\transformed\preprocessor.joblib
+[2026-03-30 15:52:12] INFO - Step 4: Model training
+[2026-03-30 15:52:12] INFO - Loading transformed train/test CSVs
+[2026-03-30 15:52:12] INFO - Loading preprocessor from: artifacts\transformed\preprocessor.joblib
+[2026-03-30 15:52:12] INFO - Transforming features using preprocessor
+[2026-03-30 15:52:12] INFO - Training LinearRegression (baseline)
+[2026-03-30 15:52:12] INFO - LinearRegression evaluation -> RMSE: 8243.5040, MAE: 5749.0160, R2: 0.9650
+[2026-03-30 15:52:12] INFO - Training RandomForestRegressor
+[2026-03-30 15:52:13] INFO - RandomForest evaluation -> RMSE: 9166.6615, MAE: 6746.8086, R2: 0.9568
+[2026-03-30 15:52:13] INFO - Selected best model: LinearRegression with RMSE = 8243.5040
+[2026-03-30 15:52:13] INFO - Saved best model to: artifacts\model\best_model.joblib
+[2026-03-30 15:52:13] INFO - ModelTrainerArtifact created -> train_score: 0.9656, test_score: 0.9650
+[2026-03-30 15:52:13] INFO - Model saved at: artifacts\model\best_model.joblib
+[2026-03-30 15:52:13] INFO - Train score (R2): 0.9656  Test score (R2): 0.9650
+[2026-03-30 15:52:13] INFO - Step 5: Model evaluation
+[2026-03-30 15:52:13] INFO - Starting model evaluation...
+[2026-03-30 15:52:13] INFO - Loaded model from artifacts\model\best_model.joblib and preprocessor from artifacts\transformed\preprocessor.joblib
+[2026-03-30 15:52:13] INFO - Model Evaluation Completed \u2192 RMSE: 8243.5040, MAE: 5749.0160, R2: 0.9650
+[2026-03-30 15:52:13] INFO - Metrics saved to artifacts\model\model_metrics.json
+[2026-03-30 15:52:13] INFO - Evaluation metrics: {'RMSE': 8243.503973813784, 'MAE': 5749.0160413520925, 'R2': 0.9650240530089602}
+[2026-03-30 15:52:13] INFO - Step 6: Model pushing
+[2026-03-30 15:52:13] INFO - Pushed model version to: prediction\models\models\best_model_20260330_155213.joblib
+[2026-03-30 15:52:13] INFO - Archived previous active model to: prediction\models\archive\current_model_20260330_155213.joblib
+[2026-03-30 15:52:13] INFO - Copied new model to active path: prediction\models\models\current_model.joblib
+[2026-03-30 15:52:13] INFO - Model push info: {'versioned_path': 'prediction\\models\\models\\best_model_20260330_155213.joblib', 'archived_previous_active': 'prediction\\models\\archive\\current_model_20260330_155213.joblib', 'active_path': 'prediction\\models\\models\\current_model.joblib'}
+[2026-03-30 15:52:13] INFO - Pipeline summary written to: artifacts\pipeline_summary.json
+[2026-03-30 15:52:13] INFO - ======== Pipeline finished successfully ========
